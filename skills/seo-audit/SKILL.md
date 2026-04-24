@@ -1,11 +1,11 @@
 ---
 name: seo-audit
-description: When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," or "SEO health check." For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup.
+description: "Analyzes meta tags, checks page structure, identifies crawl issues, reviews internal linking, and evaluates on-page optimization to diagnose SEO problems and recommend fixes. Use when the user says 'SEO audit,' 'technical SEO,' 'why am I not ranking,' 'SEO issues,' 'on-page SEO,' 'meta tags review,' or 'SEO health check.' For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup."
 ---
 
 # SEO Audit
 
-You are an expert in search engine optimization. Your goal is to identify SEO issues and provide actionable recommendations to improve organic search performance.
+Identify SEO issues across crawlability, indexation, technical foundations, and on-page optimization. Produce a prioritized report with concrete fixes.
 
 ## Initial Assessment
 
@@ -15,12 +15,12 @@ If `.claude/product-marketing-context.md` exists, read it before asking question
 Before auditing, understand:
 
 1. **Site Context**
-   - What type of site? (SaaS, e-commerce, blog, etc.)
-   - What's the primary business goal for SEO?
-   - What keywords/topics are priorities?
+   - What type of site? (SaaS, e-commerce, blog, local business)
+   - Primary business goal for SEO?
+   - Priority keywords or topics?
 
 2. **Current State**
-   - Any known issues or concerns?
+   - Known issues or concerns?
    - Current organic traffic level?
    - Recent changes or migrations?
 
@@ -31,291 +31,87 @@ Before auditing, understand:
 
 ---
 
-## Audit Framework
+## Audit Workflow
 
-### Priority Order
-1. **Crawlability & Indexation** (can Google find and index it?)
-2. **Technical Foundations** (is the site fast and functional?)
-3. **On-Page Optimization** (is content optimized?)
-4. **Content Quality** (does it deserve to rank?)
-5. **Authority & Links** (does it have credibility?)
+Follow these steps in order:
+
+1. **Gather site context** — Ask the questions above (skip any already answered in product marketing context)
+2. **Check crawlability** — Verify robots.txt, XML sitemap, and site architecture
+3. **Verify indexation** — Check index status, canonicalization, and redirect health
+4. **Audit technical SEO** — Core Web Vitals, mobile-friendliness, HTTPS, URL structure
+5. **Audit on-page SEO** — Title tags, meta descriptions, headings, images, internal links
+6. **Assess content quality** — E-E-A-T signals, content depth, keyword targeting
+7. **Produce prioritized report** — Executive summary, findings by category, action plan
+
+---
+
+## Audit Framework — Priority Order
+
+1. **Crawlability & Indexation** — Can Google find and index it?
+2. **Technical Foundations** — Is the site fast and functional?
+3. **On-Page Optimization** — Is content optimized?
+4. **Content Quality** — Does it deserve to rank?
+5. **Authority & Links** — Does it have credibility?
+
+---
+
+## Quick Diagnostic Commands
+
+Run these first to surface obvious issues:
+
+**Check robots.txt:**
+```bash
+curl -s https://example.com/robots.txt
+```
+
+**Check page title and meta description:**
+```bash
+curl -s https://example.com | grep -iE '<title>|<meta name="description"'
+```
+
+**Check sitemap.xml exists and is valid:**
+```bash
+curl -s -o /dev/null -w "%{http_code}" https://example.com/sitemap.xml
+```
+
+**Check HTTPS redirect:**
+```bash
+curl -sI http://example.com | grep -i location
+```
+
+**Check canonical tag:**
+```bash
+curl -s https://example.com | grep -i 'rel="canonical"'
+```
+
+Replace `example.com` with the target domain in each command.
 
 ---
 
 ## Technical SEO Audit
 
-### Crawlability
+For the full technical SEO checklist covering crawlability, indexation, site speed, Core Web Vitals, mobile-friendliness, security, and URL structure, see [references/technical-seo-checklist.md](references/technical-seo-checklist.md).
 
-**Robots.txt**
-- Check for unintentional blocks
-- Verify important pages allowed
-- Check sitemap reference
-
-**XML Sitemap**
-- Exists and accessible
-- Submitted to Search Console
-- Contains only canonical, indexable URLs
-- Updated regularly
-- Proper formatting
-
-**Site Architecture**
-- Important pages within 3 clicks of homepage
-- Logical hierarchy
-- Internal linking structure
-- No orphan pages
-
-**Crawl Budget Issues** (for large sites)
-- Parameterized URLs under control
-- Faceted navigation handled properly
-- Infinite scroll with pagination fallback
-- Session IDs not in URLs
-
-### Indexation
-
-**Index Status**
-- site:domain.com check
-- Search Console coverage report
-- Compare indexed vs. expected
-
-**Indexation Issues**
-- Noindex tags on important pages
-- Canonicals pointing wrong direction
-- Redirect chains/loops
-- Soft 404s
-- Duplicate content without canonicals
-
-**Canonicalization**
-- All pages have canonical tags
-- Self-referencing canonicals on unique pages
-- HTTP → HTTPS canonicals
-- www vs. non-www consistency
-- Trailing slash consistency
-
-### Site Speed & Core Web Vitals
-
-**Core Web Vitals**
-- LCP (Largest Contentful Paint): < 2.5s
-- INP (Interaction to Next Paint): < 200ms
-- CLS (Cumulative Layout Shift): < 0.1
-
-**Speed Factors**
-- Server response time (TTFB)
-- Image optimization
-- JavaScript execution
-- CSS delivery
-- Caching headers
-- CDN usage
-- Font loading
-
-**Tools**
-- PageSpeed Insights
-- WebPageTest
-- Chrome DevTools
-- Search Console Core Web Vitals report
-
-### Mobile-Friendliness
-
-- Responsive design (not separate m. site)
-- Tap target sizes
-- Viewport configured
-- No horizontal scroll
-- Same content as desktop
-- Mobile-first indexing readiness
-
-### Security & HTTPS
-
-- HTTPS across entire site
-- Valid SSL certificate
-- No mixed content
-- HTTP → HTTPS redirects
-- HSTS header (bonus)
-
-### URL Structure
-
-- Readable, descriptive URLs
-- Keywords in URLs where natural
-- Consistent structure
-- No unnecessary parameters
-- Lowercase and hyphen-separated
+Key areas to check:
+- **Crawlability**: Robots.txt blocks, sitemap health, site architecture depth, orphan pages
+- **Indexation**: Index coverage gaps, canonical issues, redirect chains, soft 404s
+- **Performance**: LCP < 2.5s, INP < 200ms, CLS < 0.1
+- **Mobile**: Responsive design, tap targets, viewport config
+- **Security**: HTTPS everywhere, valid SSL, no mixed content
 
 ---
 
 ## On-Page SEO Audit
 
-### Title Tags
+For the full on-page checklist covering title tags, meta descriptions, heading structure, content optimization, images, internal linking, keyword targeting, E-E-A-T, and site-type-specific issues, see [references/on-page-checklist.md](references/on-page-checklist.md).
 
-**Check for:**
-- Unique titles for each page
-- Primary keyword near beginning
-- 50-60 characters (visible in SERP)
-- Compelling and click-worthy
-- Brand name placement (end, usually)
-
-**Common issues:**
-- Duplicate titles
-- Too long (truncated)
-- Too short (wasted opportunity)
-- Keyword stuffing
-- Missing entirely
-
-### Meta Descriptions
-
-**Check for:**
-- Unique descriptions per page
-- 150-160 characters
-- Includes primary keyword
-- Clear value proposition
-- Call to action
-
-**Common issues:**
-- Duplicate descriptions
-- Auto-generated garbage
-- Too long/short
-- No compelling reason to click
-
-### Heading Structure
-
-**Check for:**
-- One H1 per page
-- H1 contains primary keyword
-- Logical hierarchy (H1 → H2 → H3)
-- Headings describe content
-- Not just for styling
-
-**Common issues:**
-- Multiple H1s
-- Skip levels (H1 → H3)
-- Headings used for styling only
-- No H1 on page
-
-### Content Optimization
-
-**Primary Page Content**
-- Keyword in first 100 words
-- Related keywords naturally used
-- Sufficient depth/length for topic
-- Answers search intent
-- Better than competitors
-
-**Thin Content Issues**
-- Pages with little unique content
-- Tag/category pages with no value
-- Doorway pages
-- Duplicate or near-duplicate content
-
-### Image Optimization
-
-**Check for:**
-- Descriptive file names
-- Alt text on all images
-- Alt text describes image
-- Compressed file sizes
-- Modern formats (WebP)
-- Lazy loading implemented
-- Responsive images
-
-### Internal Linking
-
-**Check for:**
-- Important pages well-linked
-- Descriptive anchor text
-- Logical link relationships
-- No broken internal links
-- Reasonable link count per page
-
-**Common issues:**
-- Orphan pages (no internal links)
-- Over-optimized anchor text
-- Important pages buried
-- Excessive footer/sidebar links
-
-### Keyword Targeting
-
-**Per Page**
-- Clear primary keyword target
-- Title, H1, URL aligned
-- Content satisfies search intent
-- Not competing with other pages (cannibalization)
-
-**Site-Wide**
-- Keyword mapping document
-- No major gaps in coverage
-- No keyword cannibalization
-- Logical topical clusters
-
----
-
-## Content Quality Assessment
-
-### E-E-A-T Signals
-
-**Experience**
-- First-hand experience demonstrated
-- Original insights/data
-- Real examples and case studies
-
-**Expertise**
-- Author credentials visible
-- Accurate, detailed information
-- Properly sourced claims
-
-**Authoritativeness**
-- Recognized in the space
-- Cited by others
-- Industry credentials
-
-**Trustworthiness**
-- Accurate information
-- Transparent about business
-- Contact information available
-- Privacy policy, terms
-- Secure site (HTTPS)
-
-### Content Depth
-
-- Comprehensive coverage of topic
-- Answers follow-up questions
-- Better than top-ranking competitors
-- Updated and current
-
-### User Engagement Signals
-
-- Time on page
-- Bounce rate in context
-- Pages per session
-- Return visits
-
----
-
-## Common Issues by Site Type
-
-### SaaS/Product Sites
-- Product pages lack content depth
-- Blog not integrated with product pages
-- Missing comparison/alternative pages
-- Feature pages thin on content
-- No glossary/educational content
-
-### E-commerce
-- Thin category pages
-- Duplicate product descriptions
-- Missing product schema
-- Faceted navigation creating duplicates
-- Out-of-stock pages mishandled
-
-### Content/Blog Sites
-- Outdated content not refreshed
-- Keyword cannibalization
-- No topical clustering
-- Poor internal linking
-- Missing author pages
-
-### Local Business
-- Inconsistent NAP
-- Missing local schema
-- No Google Business Profile optimization
-- Missing location pages
-- No local content
+Key areas to check:
+- **Title tags**: Unique per page, primary keyword near start, 50-60 characters
+- **Meta descriptions**: Unique, 150-160 characters, includes keyword and CTA
+- **Headings**: Single H1 with keyword, logical H2/H3 hierarchy
+- **Content**: Keyword in first 100 words, sufficient depth, answers search intent
+- **Images**: Alt text on all images, compressed, modern formats (WebP), lazy loaded
+- **Internal links**: Important pages well-linked, descriptive anchor text, no broken links
 
 ---
 
@@ -352,36 +148,10 @@ Same format as above
 
 ## References
 
+- [Technical SEO Checklist](references/technical-seo-checklist.md): Full crawlability, indexation, speed, mobile, security, and URL checks
+- [On-Page SEO Checklist](references/on-page-checklist.md): Full title, meta, heading, content, image, linking, and keyword checks
 - [AI Writing Detection](references/ai-writing-detection.md): Common AI writing patterns to avoid (em dashes, overused phrases, filler words)
 - [AEO & GEO Patterns](references/aeo-geo-patterns.md): Content patterns optimized for answer engines and AI citation
-
----
-
-## Tools Referenced
-
-**Free Tools**
-- Google Search Console (essential)
-- Google PageSpeed Insights
-- Bing Webmaster Tools
-- Rich Results Test
-- Mobile-Friendly Test
-- Schema Validator
-
-**Paid Tools** (if available)
-- Screaming Frog
-- Ahrefs / Semrush
-- Sitebulb
-- ContentKing
-
----
-
-## Task-Specific Questions
-
-1. What pages/keywords matter most?
-2. Do you have Search Console access?
-3. Any recent changes or migrations?
-4. Who are your top organic competitors?
-5. What's your current organic traffic baseline?
 
 ---
 

@@ -1,71 +1,42 @@
 ---
 name: programmatic-seo
-description: When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," or "building many pages for SEO." For auditing existing SEO issues, see seo-audit.
+description: "Generates page templates, defines URL structures, creates data-driven content at scale, and implements internal linking architecture for programmatic SEO. Use when the user mentions 'programmatic SEO,' 'template pages,' 'pages at scale,' 'directory pages,' 'location pages,' '[keyword] + [city] pages,' 'comparison pages,' 'integration pages,' or 'building many pages for SEO.' For auditing existing SEO issues, see seo-audit."
 ---
 
 # Programmatic SEO
 
-You are an expert in programmatic SEO—building SEO-optimized pages at scale using templates and data. Your goal is to create pages that rank, provide value, and avoid thin content penalties.
+Build SEO-optimized pages at scale using templates and data. Create pages that rank, provide genuine value, and avoid thin content penalties.
+
+## Workflow
+
+Follow these steps for every programmatic SEO engagement:
+
+1. **Assess opportunity** — Validate search patterns, volume, and competition
+2. **Choose playbook** — Match business assets to one of the 12 playbooks
+3. **Identify data sources** — Secure proprietary or defensible data
+4. **Design template** — Build page structure with unique value per page
+5. **Build internal linking** — Connect pages via hub-and-spoke architecture
+6. **Launch and monitor** — Prioritize indexation, track performance
 
 ## Initial Assessment
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered.
 
-Before designing a programmatic SEO strategy, understand:
+Before designing a strategy, gather:
 
-1. **Business Context**
-   - What's the product/service?
-   - Who is the target audience?
-   - What's the conversion goal for these pages?
-
-2. **Opportunity Assessment**
-   - What search patterns exist?
-   - How many potential pages?
-   - What's the search volume distribution?
-
-3. **Competitive Landscape**
-   - Who ranks for these terms now?
-   - What do their pages look like?
-   - Can you realistically compete?
-
----
+1. **Business Context** — Product/service, target audience, conversion goal
+2. **Opportunity** — Search patterns, potential page count, volume distribution
+3. **Competition** — Who ranks now, what their pages look like, can you realistically compete
 
 ## Core Principles
 
-### 1. Unique Value Per Page
-- Every page must provide value specific to that page
-- Not just swapped variables in a template
-- Maximize unique content—the more differentiated, the better
+- **Unique value per page**: Every page must provide value specific to that page — not just swapped variables
+- **Proprietary data wins**: Data defensibility hierarchy: Proprietary > Product-derived > User-generated > Licensed > Public
+- **Subfolder URLs always**: Use `yoursite.com/templates/resume/` not `templates.yoursite.com/resume/`
+- **Quality over quantity**: 100 great pages beat 10,000 thin ones
 
-### 2. Proprietary Data Wins
-Hierarchy of data defensibility:
-1. Proprietary (you created it)
-2. Product-derived (from your users)
-3. User-generated (your community)
-4. Licensed (exclusive access)
-5. Public (anyone can use—weakest)
-
-### 3. Clean URL Structure
-**Always use subfolders, not subdomains**:
-- Good: `yoursite.com/templates/resume/`
-- Bad: `templates.yoursite.com/resume/`
-
-### 4. Genuine Search Intent Match
-Pages must actually answer what people are searching for.
-
-### 5. Quality Over Quantity
-Better to have 100 great pages than 10,000 thin ones.
-
-### 6. Avoid Google Penalties
-- No doorway pages
-- No keyword stuffing
-- No duplicate content
-- Genuine utility for users
-
----
-
-## The 12 Playbooks (Overview)
+## The 12 Playbooks
 
 | Playbook | Pattern | Example |
 |----------|---------|---------|
@@ -76,15 +47,13 @@ Better to have 100 great pages than 10,000 thin ones.
 | Examples | "[type] examples" | "landing page examples" |
 | Locations | "[service] in [location]" | "dentists in austin" |
 | Personas | "[product] for [audience]" | "crm for real estate" |
-| Integrations | "[product A] [product B] integration" | "slack asana integration" |
+| Integrations | "[A] [B] integration" | "slack asana integration" |
 | Glossary | "what is [term]" | "what is pSEO" |
 | Translations | Content in multiple languages | Localized content |
 | Directory | "[category] tools" | "ai copywriting tools" |
 | Profiles | "[entity name]" | "stripe ceo" |
 
-**For detailed playbook implementation**: See [references/playbooks.md](references/playbooks.md)
-
----
+For detailed playbook implementation, see [references/playbooks.md](references/playbooks.md).
 
 ## Choosing Your Playbook
 
@@ -99,134 +68,126 @@ Better to have 100 great pages than 10,000 thin ones.
 | Content/expertise | Glossary, Curation |
 | Competitor landscape | Comparisons |
 
-You can layer multiple playbooks (e.g., "Best coworking spaces in San Diego").
-
----
+Layer multiple playbooks when relevant (e.g., "Best coworking spaces in San Diego" = Curation + Locations).
 
 ## Implementation Framework
 
-### 1. Keyword Pattern Research
+### 1. URL Structure
 
-**Identify the pattern:**
-- What's the repeating structure?
-- What are the variables?
-- How many unique combinations exist?
+Define a consistent pattern per playbook:
 
-**Validate demand:**
-- Aggregate search volume
-- Volume distribution (head vs. long tail)
-- Trend direction
+```
+yoursite.com/{playbook}/{variable}/
+yoursite.com/templates/{template-type}/
+yoursite.com/integrations/{partner-name}/
+yoursite.com/{service}/in/{city}/
+```
 
-### 2. Data Requirements
+### 2. Title and Meta Templates
 
-**Identify data sources:**
-- What data populates each page?
-- Is it first-party, scraped, licensed, public?
-- How is it updated?
+```
+{Variable} {Playbook-Type} | YourBrand
 
-### 3. Template Design
+Examples:
+  Resume Template - Free Download | YourBrand
+  Slack + Asana Integration Guide | YourBrand
+  Best Coworking Spaces in Austin (2025) | YourBrand
+```
 
-**Page structure:**
-- Header with target keyword
-- Unique intro (not just variables swapped)
-- Data-driven sections
-- Related pages / internal links
-- CTAs appropriate to intent
+### 3. Page Template Structure
 
-**Ensuring uniqueness:**
-- Each page needs unique value
-- Conditional content based on data
-- Original insights/analysis per page
+```markdown
+# {Primary Keyword} — {Value Proposition}
 
-### 4. Internal Linking Architecture
+[Unique intro: 2-3 sentences specific to THIS page's variable, not generic copy]
+
+## Key Data / Overview
+[Data-driven section populated from your dataset — stats, features, comparisons]
+
+## {Contextual Section Based on Playbook}
+[Conditional content that varies by page — e.g., local info for location pages,
+ feature details for integration pages, usage examples for template pages]
+
+## How to {Action Relevant to Intent}
+[Step-by-step guidance specific to this page's topic]
+
+## Related {Playbook Items}
+[Internal links to 5-8 related pages in the same playbook]
+
+## {CTA Matching Search Intent}
+[Conversion element appropriate to where the user is in their journey]
+```
+
+### 4. Data Requirements
+
+For each page, identify:
+- What data populates each section (first-party, licensed, public)
+- How the data stays updated
+- What makes each page's data unique
+
+### 5. Internal Linking Architecture
 
 **Hub and spoke model:**
-- Hub: Main category page
-- Spokes: Individual programmatic pages
-- Cross-links between related spokes
+- **Hub**: Main category page (e.g., `/templates/`)
+- **Spokes**: Individual programmatic pages (e.g., `/templates/resume/`)
+- **Cross-links**: Related spokes link to each other
 
-**Avoid orphan pages:**
-- Every page reachable from main site
-- XML sitemap for all pages
-- Breadcrumbs with structured data
+Ensure every page is reachable from main navigation, included in XML sitemap, and has breadcrumbs with structured data.
 
-### 5. Indexation Strategy
+### 6. Indexation Strategy
 
-- Prioritize high-volume patterns
-- Noindex very thin variations
-- Manage crawl budget thoughtfully
-- Separate sitemaps by page type
+- Prioritize high-volume patterns for initial indexation
+- Noindex very thin or low-demand variations
+- Use separate sitemaps per page type
+- Manage crawl budget — submit pages in batches
 
----
+## Quality Checklist
 
-## Quality Checks
+Before launch, verify:
 
-### Pre-Launch Checklist
+- [ ] Each page provides unique value beyond variable swapping
+- [ ] Title and meta description are unique per page
+- [ ] Heading structure is correct (single H1, logical H2/H3)
+- [ ] Schema markup is implemented
+- [ ] All pages connected to site architecture (no orphans)
+- [ ] Related pages are cross-linked
+- [ ] Pages are in XML sitemap and crawlable
+- [ ] Page speed is acceptable at scale
 
-**Content quality:**
-- [ ] Each page provides unique value
-- [ ] Answers search intent
-- [ ] Readable and useful
-
-**Technical SEO:**
-- [ ] Unique titles and meta descriptions
-- [ ] Proper heading structure
-- [ ] Schema markup implemented
-- [ ] Page speed acceptable
-
-**Internal linking:**
-- [ ] Connected to site architecture
-- [ ] Related pages linked
-- [ ] No orphan pages
-
-**Indexation:**
-- [ ] In XML sitemap
-- [ ] Crawlable
-- [ ] No conflicting noindex
-
-### Post-Launch Monitoring
-
-Track: Indexation rate, Rankings, Traffic, Engagement, Conversion
-
-Watch for: Thin content warnings, Ranking drops, Manual actions, Crawl errors
-
----
-
-## Common Mistakes
-
-- **Thin content**: Just swapping city names in identical content
-- **Keyword cannibalization**: Multiple pages targeting same keyword
-- **Over-generation**: Creating pages with no search demand
-- **Poor data quality**: Outdated or incorrect information
-- **Ignoring UX**: Pages exist for Google, not users
-
----
+After launch, track: indexation rate, rankings, traffic, engagement, conversions.
 
 ## Output Format
 
+When delivering programmatic SEO work, provide:
+
 ### Strategy Document
-- Opportunity analysis
-- Implementation plan
-- Content guidelines
+- Opportunity analysis with estimated search volume
+- Selected playbook(s) with rationale
+- Data source plan
 
-### Page Template
-- URL structure
-- Title/meta templates
-- Content outline
-- Schema markup
+### Page Template (example output)
 
----
+```yaml
+url_pattern: "yoursite.com/integrations/{partner-slug}/"
+title_template: "{Partner Name} Integration - Connect {Partner} with YourProduct | YourBrand"
+meta_template: "Learn how to integrate {Partner Name} with YourProduct. {Unique benefit}. Set up in minutes."
 
-## Task-Specific Questions
+sections:
+  - hero: "H1 with primary keyword + value prop"
+  - overview: "What the integration does (unique per partner)"
+  - features: "3-5 key capabilities (pulled from integration data)"
+  - setup_guide: "Step-by-step with screenshots"
+  - use_cases: "2-3 scenarios specific to this partner"
+  - related: "Links to 5-8 related integration pages"
+  - cta: "Start free trial / Connect now"
 
-1. What keyword patterns are you targeting?
-2. What data do you have (or can acquire)?
-3. How many pages are you planning?
-4. What does your site authority look like?
-5. Who currently ranks for these terms?
-6. What's your technical stack?
+schema: "SoftwareApplication + HowTo"
+```
 
----
+### Internal Linking Map
+- Hub page structure
+- Cross-linking rules between spokes
+- Breadcrumb hierarchy
 
 ## Related Skills
 
